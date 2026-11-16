@@ -1,5 +1,5 @@
 class LevelManager {
-  constructor(levels, data, textureManager, flatManager) {
+  constructor(levels, data, textureManager, flatManager, spriteManager) {
     const colorGenerator = new ColorGenerator(data.sidedefObjects);
 
     const wallRendererDependencies = {
@@ -57,6 +57,7 @@ class LevelManager {
     this.visplanes = this.wallRenderer.visplanes;
 
     this.flatManager = flatManager;
+    this.spriteManager = spriteManager;
 
     this.subsector = subsector;
 
@@ -446,8 +447,8 @@ class LevelManager {
     return { spriteLeftX, spriteRightX, spriteYScale, textureMid, start };
   }
 
-  getColumnData(spriteTextureIndex) {
-    let patch = gameEngine.lumpData[startIndex + spriteTextureIndex];
+  getColumnData(relativeSpriteLumpIndex) {
+    const patch = this.spriteManager.getSpritePatch(relativeSpriteLumpIndex);
 
     const header = this.parsePatchHeader(patch);
 

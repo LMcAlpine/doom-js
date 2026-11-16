@@ -64,13 +64,11 @@ async function initializeGameData(file) {
   gameEngine.palette = paletteField;
   gameEngine.textures = textureField;
 
-  if (spriteManager) {
-    const { spriteWidth, spriteOffset, spriteTopOffset } =
-      spriteManager.processSprites();
-    gameEngine.spriteWidth = spriteWidth;
-    gameEngine.spriteOffset = spriteOffset;
-    gameEngine.spriteTopOffset = spriteTopOffset;
-  }
+  const { spriteWidth, spriteOffset, spriteTopOffset } =
+    spriteManager.processSprites();
+  gameEngine.spriteWidth = spriteWidth;
+  gameEngine.spriteOffset = spriteOffset;
+  gameEngine.spriteTopOffset = spriteTopOffset;
 
   const infoDefinitions = await loadData("info_definitions.json");
   gameEngine.infoDefinitions = infoDefinitions;
@@ -139,7 +137,7 @@ function loadLevel(levelName) {
 
   // player needs to be initialized before Things
   const mapObjects = gameEngine.levelManager.loadThings();
-  
+
   // Register map objects for per-frame state updates
   for (const mapObject of mapObjects) {
     gameEngine.addEntity(mapObject);

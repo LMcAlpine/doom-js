@@ -110,18 +110,22 @@ class GameEngine {
     const dataObjects = this.setupLevelData(levelData);
     this.entities = [];
 
-    const textureMgr = this.context.assets.textureManager;
-    const flatMgr = this.context.assets.flatManager;
+    const textureManager = this.context.assets.textureManager;
+    const flatManager = this.context.assets.flatManager;
+    const spriteManager = this.context.assets.spriteManager;
 
-    if (!textureMgr || !flatMgr) {
-      throw new Error("GameEngine.loadLevel: missing texture/flat manager");
+    if (!textureManager || !flatManager || !spriteManager) {
+      throw new Error(
+        "GameEngine.loadLevel: missing texture/flat/sprite manager",
+      );
     }
 
     this.levelManager = new LevelManager(
       levelData,
       dataObjects,
-      textureMgr,
-      flatMgr,
+      textureManager,
+      flatManager,
+      spriteManager,
     );
     this.collisionDetector = new CollisionDetection(
       dataObjects.linedefObjects,

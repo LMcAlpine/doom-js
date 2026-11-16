@@ -1,5 +1,3 @@
-let startIndex;
-let endIndex;
 let maxFrame = -1;
 
 let theSprites = new Map();
@@ -13,7 +11,7 @@ for (let i = 0; i < MAX_FRAMES; i++) {
   spriteTemp[i] = new SpriteFrame();
 }
 
-function installSpriteLump(lump, frame, rotation, flipped) {
+function installSpriteLump(relativeSpriteLumpIndex, frame, rotation, flipped) {
   if (frame >= MAX_FRAMES || rotation > MAX_ROTATION) {
     console.log("Bad frame characters");
     return;
@@ -37,7 +35,7 @@ function installSpriteLump(lump, frame, rotation, flipped) {
 
     spriteTemp[frame].rotate = false;
     for (let i = 0; i < MAX_ROTATION; i++) {
-      spriteTemp[frame].lump[i] = lump - startIndex;
+      spriteTemp[frame].lump[i] = relativeSpriteLumpIndex;
       spriteTemp[frame].flip[i] = flipped;
     }
     return;
@@ -57,6 +55,6 @@ function installSpriteLump(lump, frame, rotation, flipped) {
     return;
   }
 
-  spriteTemp[frame].lump[rotation] = lump - startIndex;
+  spriteTemp[frame].lump[rotation] = relativeSpriteLumpIndex;
   spriteTemp[frame].flip[rotation] = flipped;
 }
